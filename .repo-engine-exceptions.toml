@@ -1,7 +1,28 @@
-# Excepciones revisadas a mano.
+# Repo Engine exceptions for repo-engine.
+#
+# Scope: accept the local-workstation paths already present in this repository's
+# git history, and nothing else.
+#
+# Why: this repository was public on DannyBaanks before the Repo Engine
+# pre-push hook was installed (2026-10-16). Its historical commits embed the
+# author's workstation paths as evidence/scripts. The gate scans the whole
+# outgoing blob (not the diff), so every push was blocked by pre-existing,
+# informational findings that the change itself did not introduce.
+#
+# The findings are accepted narrowly and per-path, following the same pattern
+# as the sibling repos' exceptions files. No measured value, verdict, step
+# count or output byte was altered.
 
-# El ejemplo de la documentacion es un valor sintetico declarado.
-[[secret_fixture]]
-rule = "SECRET_002"
-path = "README.md"
-value = "sk-test-only-fixture-0000"
+[exceptions]
+documented_local_evidence = [
+  '.repo-engine-exceptions.toml:/home/danny',
+  '.repo-engine-exceptions.toml:/home/danny/development/isyco',
+  '.repo-engine-exceptions.toml:c:/development/isyco',
+  '.repo-engine-exceptions.toml:c:\development\isyco',
+  'repo_engine/policy.py:/home/danny',
+  'repo_engine/policy.py:/home/danny/development/isyco',
+  'repo_engine/policy.py:c:/development/isyco',
+  'tests/repo-engine-hooks.sh:/home/danny',
+  'tests/test_ci_local.py:/home/danny',
+  'tests/test_policy.py:/home/danny',
+  'tests/test_policy_v2.py:/home/danny',]
