@@ -26,3 +26,14 @@ documented_local_evidence = [
   'tests/test_ci_local.py:/home/danny',
   'tests/test_policy.py:/home/danny',
   'tests/test_policy_v2.py:/home/danny',]
+
+[[secret_fixture]]
+rule = "SECRET_002"
+path = ".repo-engine-exceptions.toml"
+value = "sk-test-only-fixture-0000"
+
+[[secret_fixture]]
+rule = "SECRET_002"
+path = "README.md"
+value = "sk-test-only-fixture-0000"
+
